@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+    <title>Git Diagrams</title>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+            <div class="sidebar-sticky">
+
+                <h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                    <span>Basic How To:</span>
+                </h5>
+
+                <div class="list-group">
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Commits</h6>
+                        </div>
+                        <p class="mb-1">Commits are always configured by specifying the branch name and the commit index within that branch.</p>
+                        <small>branchNameA.1</small>
+                    </div>
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Connecting commits</h6>
+                        </div>
+                        <p class="mb-1">If you'd like to show a merge, you can connect the commits with:</p>
+                        <small>a.1->b.1</small>
+                    </div>
+                </div>
+                <h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                    <span>Advanced features:</span>
+                </h5>
+                <div class="list-group">
+
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Declare a branch</h6>
+                        </div>
+                        <p class="mb-1">Normally, branches are auto-added as commits are found. If you need to force ordering of branches, you can declare them explicitly via the following:</p>
+                        <small>branch: branchName</small>
+                    </div>
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Add commits</h6>
+                        </div>
+                        <p class="mb-1">If you'd like to add additional commits which are not specified in a merge at once, you can do so via passing comma-separated list after the branch name:</p>
+                        <small>branchName: 1,2,3,4,5</small>
+                    </div>
+                     <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Dashed / Dotted Lines</h6>
+                        </div>
+                        <p class="mb-1">You can configure lines to be dashed or dotted with some simple extra characters on merge lines:</p>
+                        <small>Dashed: a.1-->b.1</small><br/>
+                        <small>Dotted: a.1..>b.1</small><br/>
+                        <small>Dash-dot: a.1-.>b.1</small><br/>
+                    </div>
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Line Colors</h6>
+                        </div>
+                        <p class="mb-1"> You can configure line colors by providing a color string via (color=???). Strings should be in <a href="https://pillow.readthedocs.io/en/stable/reference/ImageColor.html">PIL ImageColor format</a></p>
+                        <small>a.1->b.1(color=red)</small><br/>
+                        <small>a.1->b.1(color=rgb(255,255,0))</small><br/>
+                    </div>
+                    <div class="list-group-item list-group-item-action flex-column align-items-start">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Spacing</h6>
+                        </div>
+                        <p class="mb-1"> You can specify commit spacing by using "after":</p>
+                        <small>a.1 after b.1</small><br/>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+                <h1 class="h2">Git Dia-Grammar</h1>
+            </div>
+
+            <form id='postform' method="GET">
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="show_commit_ids" name="show_commit_ids" {{'checked="checked"' if show_commit_ids else ""}} />
+                    <label class="custom-control-label" for="show_commit_ids">Show commit IDs</label>
+                </div>
+
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="show_global_ids" name="show_global_ids" {{'checked="checked"' if show_commit_ids else ""}} />
+                    <label class="custom-control-label" for="show_global_ids">Show global commit IDs</label>
+                </div>
+
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="show_commit_shas" name="show_commit_shas" {{'checked="checked"' if show_commit_shas else ""}} />
+                    <label class="custom-control-label" for="show_commit_shas">Show commit SHAs</label>
+                </div>
+
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="dark_mode_image" name="dark_mode_image" {{'checked="checked"' if dark_mode_image else ""}} />
+                    <label class="custom-control-label" for="dark_mode_image">Generate Dark Mode image</label>
+                </div>
+                <br/>
+                <textarea name='user_input' class="form-control input-target" id='user-input-area' rows="16" cols="64" form="postform">{{user_input}}</textarea>
+                <br/>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+            <img id="picture" class="img-fluid" src="data:image/jpeg;base64,{{ img_data }}">
+        </main>
+    </div>
+</div>
+
+</body>
+
+<script>
+// A $( document ).ready() block.
+$( document ).ready(function() {
+    console.log( "ready!" );
+
+    function update()
+    {
+        var url = "img?" + $.param(
+            {
+                user_input: $("#user-input-area").val(),
+                show_commit_ids: $("#show_commit_ids").is(":checked"),
+                show_commit_shas: $("#show_commit_shas").is(":checked"),
+                show_global_ids: $("#show_global_ids").is(":checked"),
+            }
+        );
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.responseType = 'blob';
+        xhr.onload = function(e)
+        {
+            if (this.status == 200) {
+                // get binary data as a response
+                var blob = this.response;
+                var urlCreator = window.URL || window.webkitURL;
+                var imageUrl = urlCreator.createObjectURL(blob);
+                $("#picture").attr("src", imageUrl);
+            }
+        };
+        xhr.send();
+    }
+
+    update();
+
+    $("#user-input-area").on('change keyup paste', update);
+    $("form :input").on("change", update);
+    console.log( "done!" );
+});
+</script>
+
+</html>
